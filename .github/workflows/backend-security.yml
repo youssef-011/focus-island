@@ -29,3 +29,12 @@ jobs:
           node-version: '24'
       - run: npm ci --ignore-scripts
       - run: npm test
+      - name: Review dependency advisories and generate a compatible candidate
+        run: |
+          npm audit --json > "$RUNNER_TEMP/audit-before.json" || true
+          node -e 'const a = require(process.env.RUNNER_TEMP + "/audit-before.json"); for (const [name, v] of Object.entries(a.vulnerabilities || {})) console.log("ADVISORY", name, v.severity, JSON.stringify(v.fixAvailable));'
+          npm audit fix --package-lock-only --ignore-scripts --no-fund || true
+          node -e 'const fs = require("fs"); for (const file of ["package.json","package-lock.json"]) {const data = fs.readFileSync(file).toString("base64"); for (let i = 0; i < data.length; i += 1200) console.log("CANDIDATE:" + file + ":" + data.slice(i,i+1200));}'
+          npm ci --ignore-scripts
+          npm test
+          npm audit --audit-level=high
