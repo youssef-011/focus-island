@@ -1,21 +1,19 @@
 # Security Policy
 
-## Supported Versions
+Focus Island is an experimental portfolio application, not a production authentication or payment service.
 
-Use this section to tell people about which versions of your project are
-currently being supported with security updates.
+## Supported versions
 
-| Version | Supported          |
-| ------- | ------------------ |
-| 5.1.x   | :white_check_mark: |
-| 5.0.x   | :x:                |
-| 4.0.x   | :white_check_mark: |
-| < 4.0   | :x:                |
+Security fixes target the current source on `main`; older APKs are not guaranteed to include them.
 
-## Reporting a Vulnerability
+## Before deployment
 
-Use this section to tell people how to report a vulnerability.
+- Keep real credentials out of Git; use environment variables and rotate any previously exposed credentials.
+- Configure exact HTTPS browser origins with `CORS_ALLOWED_ORIGINS` in production.
+- CORS is not authentication. Native clients and webhooks can make requests without an Origin header.
+- Leave `ENABLE_PAYMENTS=false` until payment authorization, session ownership, persistent state, callback verification and abuse controls are independently reviewed.
+- Development OTP is disabled by default, unavailable in production, and does not send email. The mobile account implementation is a local demonstration and must not be treated as server-backed authentication.
 
-Tell them where to go, how often they can expect to get an update on a
-reported vulnerability, what to expect if the vulnerability is accepted or
-declined, etc.
+## Reporting
+
+Report suspected security problems privately using GitHub private vulnerability reporting if enabled, or contact the repository owner through the profile contact links. Do not publish live credentials or personal information in issues.

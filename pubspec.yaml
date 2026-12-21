@@ -1,5 +1,5 @@
 name: focus_island
-description: "A new Flutter project."
+description: "A focus timer and virtual island for tracking productive sessions."
 publish_to: 'none'
 
 version: 1.0.0+1

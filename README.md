@@ -238,3 +238,8 @@ It helps more than you think.
 </p>
 
 Actively evolving alongside real-world usage and learning journey.
+
+
+## Backend development
+
+The Node.js backend runs with `cd backend`, `npm ci`, and `npm start`. Copy `.env.example` to `.env` and keep real values private. Use `npm test` for the credential-free backend checks. Flutter Web may use a loopback origin in development; production browser origins must be listed exactly in `CORS_ALLOWED_ORIGINS`. Native clients and provider webhooks do not require a browser Origin. The development OTP and payment integration are opt-in, disabled by default; do not expose payment endpoints publicly before the security review in [SECURITY.md](SECURITY.md). No live payment or delivery is exercised by CI.
